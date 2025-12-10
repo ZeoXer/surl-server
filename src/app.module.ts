@@ -5,12 +5,27 @@ import MongoConfigFactory from './config/mongo.config';
 import { ConfigModule, ConfigService } from '@nestjs/config';
 import { MongooseModule } from '@nestjs/mongoose';
 import { UrlModule } from './url/url.module';
+import { ThrottlerModule } from '@nestjs/throttler';
 
 @Module({
   imports: [
     UrlModule,
     ConfigModule.forRoot({
       load: [MongoConfigFactory],
+    }),
+    ThrottlerModule.forRoot({
+      throttlers: [
+        {
+          name: 'short',
+          ttl: 1000,
+          limit: 10,
+        },
+        {
+          name: 'medium',
+          ttl: 60000,
+          limit: 100,
+        },
+      ],
     }),
     MongooseModule.forRootAsync({
       imports: [ConfigModule],
