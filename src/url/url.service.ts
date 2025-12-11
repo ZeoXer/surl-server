@@ -26,13 +26,19 @@ export class UrlService {
     return result;
   }
 
-  async shortenUrl(originalUrl: string): Promise<Url> {
+  async shortenUrl(originalUrl: string): Promise<Url | null> {
     const checkExisting = await this.urlModel.findOne({
       originalUrl: originalUrl,
     });
 
     if (checkExisting) {
       return checkExisting;
+    }
+    if (
+      !originalUrl.startsWith('http://') &&
+      !originalUrl.startsWith('https://')
+    ) {
+      return null;
     }
     const id = this.idService.generateId();
     const hash = this.decimalToBase62(id.decimal);

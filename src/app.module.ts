@@ -6,10 +6,10 @@ import { ConfigModule, ConfigService } from '@nestjs/config';
 import { MongooseModule } from '@nestjs/mongoose';
 import { UrlModule } from './url/url.module';
 import { ThrottlerModule } from '@nestjs/throttler';
+import { LineBotModule } from './line-bot/line-bot.module';
 
 @Module({
   imports: [
-    UrlModule,
     ConfigModule.forRoot({
       load: [MongoConfigFactory],
     }),
@@ -34,6 +34,8 @@ import { ThrottlerModule } from '@nestjs/throttler';
         uri: config.get<string>('mongo.uri'),
       }),
     }),
+    UrlModule,
+    LineBotModule,
   ],
   controllers: [AppController],
   providers: [AppService],
